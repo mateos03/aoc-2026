@@ -42,17 +42,16 @@ def part2(data):
             freqOfNums[num] = 1
             botNums.append(num)
 
+    for num in freqOfNums:
+        count = 0
         for botNum in botNums:
-            if num == botNum:
-                continue
 
-            if freqOfNums[num] > freqOfNums[botNum] and num in botNums and len(botNums) > 3:
-                botNums.remove(num)
-                break
+            if freqOfNums[num] > freqOfNums[botNum]:
+                count += 1
 
-            if freqOfNums[num] < freqOfNums[botNum] and num not in botNums:
-                botNums.remove(botNum)
-                botNums.append(num)
+                if num in botNums and len(botNums) > 3 and count > 2:
+                    botNums.remove(num)
+                    break
 
     return(int(botNums[0]) * int(botNums[1]) * int(botNums[2]))
 
