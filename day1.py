@@ -54,17 +54,7 @@ def part2(data):
                 botNums.append(num)
                 break
 
-        
-
     return(int(botNums[0]) * int(botNums[1]) * int(botNums[2]))
 
-
-
 print("Part 1: " + str(part1(data)))
-print("Part 2: " + str(part2(data)))
-
-
-
-
-
-        
+print("Part 2: " + str(part2(data)))        
