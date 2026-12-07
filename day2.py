@@ -17,7 +17,6 @@ def distance_travelled(data):
         
         if lastCharIndex < charIndex:
             result += charIndex - lastCharIndex
-            lastChar = char
             lastCharIndex = charIndex
             continue
 
@@ -31,18 +30,29 @@ def distance_travelled(data):
 print(distance_travelled(data))
 
 def rearrange_data(data):
-    charSeen = [False, False, False, False, False, False]
-    arr = []
+    charSeen = [True, False, False, False, False, False]
+    arr = ["r"]
 
-    for char in data:
+    for char in data: 
         charIndex = order.index(char)
 
         if not charSeen[charIndex]:
+            
             for i in range(len(charSeen) - 1):
-                if charSeen[charIndex - i]:
+                if charSeen[charIndex - i] and charIndex - i != 0 and charIndex > order.index(order[charIndex - i]):
                     arr.insert(arr.index(order[charIndex - i]), char)
+                    charSeen[charIndex] = True
                     break
                 
-
-    return arr
+            if not charSeen[charIndex]:
+                arr.append(char)
+                charSeen[charIndex] = True
+                
+        else:
+            arr.insert(arr.index(char), char)
+                                
+    arr.remove("r")
     
+    return arr
+
+print(distance_travelled(rearrange_data(data)))
