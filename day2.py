@@ -44,8 +44,7 @@ def rearrange_data(data):
                     arr.insert(arr.index(order[nextCharIndex]), char)
                     charSeen[charIndex] = True
                     break
-                
-            if not charSeen[charIndex]:
+            else:
                 arr.append(char)
                 charSeen[charIndex] = True
                 
