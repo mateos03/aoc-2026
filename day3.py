@@ -1,7 +1,5 @@
 from aocd import data
 
-data = "#######\n#######\n#######\n#######\n#######\n#######\n#######"
-
 data = data.split("\n")
 
 def part1(data):
@@ -58,7 +56,7 @@ def part2(data):
                     nextTree = data[j].index("#", firstTree + 1)
                 except:
                     j += 1
-                    if j >= len(data[0]):
+                    if j >= len(data):
                         j = i
                         firstTree = row.index("#", firstTree + 1)
                     continue
@@ -76,13 +74,8 @@ def part2(data):
                         
                         nextTree = data[j].index("#", nextTree + 1)
                         
-                    except ValueError:
-                        j += 1
-                        break
-                        
                     except:
-                        j = i
-                        firstTree = row.index("#", firstTree + 1)
+                        j += 1
                         break
                     
             except:
