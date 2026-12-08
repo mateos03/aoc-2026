@@ -39,8 +39,9 @@ def rearrange_data(data):
         if not charSeen[charIndex]:
             
             for i in range(len(charSeen) - 1):
-                if charSeen[charIndex - i] and charIndex - i != 0 and charIndex > order.index(order[charIndex - i]):
-                    arr.insert(arr.index(order[charIndex - i]), char)
+                nextCharIndex = charIndex - i
+                if charSeen[nextCharIndex] and nextCharIndex != 0 and charIndex > order.index(order[nextCharIndex]):
+                    arr.insert(arr.index(order[nextCharIndex]), char)
                     charSeen[charIndex] = True
                     break
                 
