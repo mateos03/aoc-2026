@@ -1,45 +1,86 @@
 from aocd import data
-
-data = "rgbrgbrgbr\n?rv"
+import math
 
 data = data.split("\n")
-
-usable_chars = ["r", "o", "y", "g", "b", "v"]
-
-def elligible_code(barcode, instructions):
-    i = 0
-    j = 0
-    
-    while i < len(barcode):
-        if barcode[i] == instructions[j] or barcode[i] == "?":
-            i += 1
-            j += 1
-            
-            if j >= len(instructions):
-                j = 0
-
-            continue
-        else:
-            return False
-    
-    return True
 
 def part1(data):
 
     result = 0
 
     for barcode in data:
-        if barcode.find("?" * len(barcode)) != -1:
-            result += 1
+        instructions = 1
 
-        instructions = []
+        i = 0
 
+        while True:
+            num_substrings = math.floor(len(barcode) / instructions)
+
+            char = "?"
+
+            for j in range(num_substrings):
+                try:
+                    if barcode[i + (j * instructions)] != "?" and char == "?":
+                        char = barcode[i + (j * instructions)]
+                    
+                    if barcode[i + (j * instructions)] == char or barcode[i + (j * instructions)] == "?":
+                        continue
+                    else:
+                        i = 0
+                        instructions += 1
+                        break
+                except IndexError:
+                    break
+
+            if barcode[i] == barcode[i % instructions] or barcode[i] == "?" or barcode[i % instructions] == "?":
+                i += 1
+            else:
+                i = 0
+                instructions += 1
+            
+            if i >= len(barcode):
+                break
         
-
+        result += instructions
 
     return result
 
-print(f"Result: {part1(data)}")
+print(part1(data))
 
+data = "".join(data)
 
+def part2(barcode):
+    instructions = 1
 
+    i = 0
+
+    while True:
+        num_substrings = math.floor(len(barcode) / instructions)
+
+        char = "?"
+
+        for j in range(num_substrings):
+            try:
+                if barcode[i + (j * instructions)] != "?" and char == "?":
+                    char = barcode[i + (j * instructions)]
+                
+                if barcode[i + (j * instructions)] == char or barcode[i + (j * instructions)] == "?":
+                    continue
+                else:
+                    i = 0
+                    instructions += 1
+                    break
+            except IndexError:
+                break
+
+        if barcode[i] == barcode[i % instructions] or barcode[i] == "?" or barcode[i % instructions] == "?":
+            i += 1
+        else:
+            i = 0
+            instructions += 1
+        
+        if i >= len(barcode):
+            break
+
+    return instructions
+
+print(part2(data))
